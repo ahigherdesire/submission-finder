@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Submission Finder",
+  "version": "1.4.0",
+  "description": "Finds your latest submission URL for each problem on Codebreaker, MarisaOJ, AtCoder and CSES.",
+  "action": { "default_title": "Submission Finder" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "scripting", "tabs"],
+  "host_permissions": [
+    "https://codebreaker.xyz/*",
+    "https://marisaoj.com/*",
+    "https://atcoder.jp/*",
+    "https://kenkoooo.com/*",
+    "https://cses.fi/*"
+  ]
+}

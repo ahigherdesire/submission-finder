@@ -1,0 +1,1096 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T05:32:09.114Z",
+  "title": "Design System: Submission Finder",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Enamel Ground",
+        "canonical": "#f4f2ec",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262523",
+          "#43423f",
+          "#63615c",
+          "#84827d",
+          "#a6a5a1",
+          "#cac9c7",
+          "#efeeed"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "sheet-2": {
+        "role": "neutral",
+        "displayName": "Sheet Wash",
+        "canonical": "#f8f7f3",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424240",
+          "#62615e",
+          "#83827f",
+          "#a6a5a2",
+          "#c9c9c7",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#16202c",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#21252a",
+          "#3b434c",
+          "#576270",
+          "#778492",
+          "#9da6b1",
+          "#c4cad0",
+          "#edeff1"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#3a4553",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#21252b",
+          "#3b434c",
+          "#576271",
+          "#778493",
+          "#9da6b1",
+          "#c4cad1",
+          "#edeff1"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#5d6672",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222529",
+          "#3d434a",
+          "#59626e",
+          "#7a8390",
+          "#9fa6af",
+          "#c5c9cf",
+          "#edeef1"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#dcd8ce",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262522",
+          "#44423c",
+          "#646158",
+          "#868279",
+          "#a7a59e",
+          "#cbc9c5",
+          "#efeeed"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "#c4bfb2",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262521",
+          "#45423a",
+          "#656156",
+          "#878276",
+          "#a8a59c",
+          "#cbc9c4",
+          "#efeeec"
+        ]
+      },
+      "band": {
+        "role": "primary",
+        "displayName": "Transit Navy",
+        "canonical": "#0e2240",
+        "tonalRamp": [
+          "#090b0f",
+          "#1d2532",
+          "#344359",
+          "#4c6284",
+          "#6c84a7",
+          "#95a6c1",
+          "#bfcada",
+          "#ebeff5"
+        ]
+      },
+      "band-ink": {
+        "role": "primary",
+        "displayName": "Band Ink",
+        "canonical": "#f4f2ec",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262523",
+          "#43423f",
+          "#63615c",
+          "#84827d",
+          "#a6a5a1",
+          "#cac9c7",
+          "#efeeed"
+        ]
+      },
+      "band-muted": {
+        "role": "primary",
+        "displayName": "Band Muted",
+        "canonical": "#a9b6c8",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#21252b",
+          "#3b434d",
+          "#576272",
+          "#778394",
+          "#9da6b2",
+          "#c4cad1",
+          "#eceff1"
+        ]
+      },
+      "track": {
+        "role": "neutral",
+        "displayName": "Track Ink",
+        "canonical": "#16202c",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#21252a",
+          "#3b434c",
+          "#576270",
+          "#778492",
+          "#9da6b1",
+          "#c4cad0",
+          "#edeff1"
+        ]
+      },
+      "done": {
+        "role": "primary",
+        "displayName": "Signal Green",
+        "canonical": "#12804a",
+        "tonalRamp": [
+          "#050e08",
+          "#0c2c1a",
+          "#0c4f2d",
+          "#037541",
+          "#379861",
+          "#78b68d",
+          "#b0d4bb",
+          "#e5f2e9"
+        ]
+      },
+      "done-ink": {
+        "role": "primary",
+        "displayName": "Done Ink",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "done-soft": {
+        "role": "primary",
+        "displayName": "Done Wash",
+        "canonical": "#e3f2e9",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#222624",
+          "#3c443f",
+          "#58655d",
+          "#79867e",
+          "#9ea8a2",
+          "#c5cbc7",
+          "#edefee"
+        ]
+      },
+      "done-text": {
+        "role": "primary",
+        "displayName": "Done Text Green",
+        "canonical": "#0e6b3d",
+        "tonalRamp": [
+          "#060d08",
+          "#112b1b",
+          "#194e2f",
+          "#1e7345",
+          "#459565",
+          "#7eb490",
+          "#b3d2bc",
+          "#e6f2ea"
+        ]
+      },
+      "attempt": {
+        "role": "tertiary",
+        "displayName": "Attempt Amber",
+        "canonical": "#a35f00",
+        "tonalRamp": [
+          "#110904",
+          "#361f06",
+          "#613601",
+          "#8c5103",
+          "#b47024",
+          "#cc9a6b",
+          "#e2c3a7",
+          "#f8ece2"
+        ]
+      },
+      "attempt-soft": {
+        "role": "tertiary",
+        "displayName": "Attempt Wash",
+        "canonical": "#fbefd9",
+        "tonalRamp": [
+          "#0c0b09",
+          "#28251e",
+          "#484135",
+          "#6a604d",
+          "#8c816e",
+          "#aca496",
+          "#cdc9c0",
+          "#f0eeeb"
+        ]
+      },
+      "bad": {
+        "role": "tertiary",
+        "displayName": "Fault Red",
+        "canonical": "#b42318",
+        "tonalRamp": [
+          "#150705",
+          "#42130e",
+          "#771c14",
+          "#b02318",
+          "#d84c3d",
+          "#ea8575",
+          "#f6b7ad",
+          "#fee9e5"
+        ]
+      },
+      "bad-soft": {
+        "role": "tertiary",
+        "displayName": "Fault Wash",
+        "canonical": "#fbe6e3",
+        "tonalRamp": [
+          "#0d0b0a",
+          "#2a2322",
+          "#4a3f3d",
+          "#6e5d5a",
+          "#907d7b",
+          "#afa19f",
+          "#cfc7c6",
+          "#f1eeed"
+        ]
+      },
+      "focus": {
+        "role": "tertiary",
+        "displayName": "Platform Orange",
+        "canonical": "#c2410c",
+        "tonalRamp": [
+          "#140704",
+          "#411607",
+          "#742202",
+          "#a73402",
+          "#d45428",
+          "#e5896c",
+          "#f3baa8",
+          "#fee9e3"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Transit Navy (action)",
+        "canonical": "#0e2240",
+        "tonalRamp": [
+          "#090b0f",
+          "#1d2532",
+          "#344359",
+          "#4c6284",
+          "#6c84a7",
+          "#95a6c1",
+          "#bfcada",
+          "#ebeff5"
+        ]
+      },
+      "primary-ink": {
+        "role": "primary",
+        "displayName": "Primary Ink",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Transit Navy Hover",
+        "canonical": "#1a3560",
+        "tonalRamp": [
+          "#080b10",
+          "#1b2536",
+          "#2f4261",
+          "#45628f",
+          "#6583b3",
+          "#90a6ca",
+          "#bccae0",
+          "#eaeff7"
+        ]
+      },
+      "line-cb": {
+        "role": "secondary",
+        "displayName": "Codebreaker Line Blue",
+        "canonical": "#1f5fd6",
+        "tonalRamp": [
+          "#050b17",
+          "#0d234b",
+          "#133c88",
+          "#1857cb",
+          "#3c7bf2",
+          "#75a4f9",
+          "#accafe",
+          "#e6efff"
+        ]
+      },
+      "line-moj": {
+        "role": "secondary",
+        "displayName": "MarisaOJ Line Magenta",
+        "canonical": "#b4306e",
+        "tonalRamp": [
+          "#14070b",
+          "#3f1326",
+          "#711d44",
+          "#a72564",
+          "#ce4c85",
+          "#e183a7",
+          "#f1b6ca",
+          "#fee8ef"
+        ]
+      },
+      "line-atc": {
+        "role": "secondary",
+        "displayName": "AtCoder Line Ochre",
+        "canonical": "#8a5a10",
+        "tonalRamp": [
+          "#0f0a05",
+          "#32210c",
+          "#5a3b0f",
+          "#85560c",
+          "#a87737",
+          "#c29e73",
+          "#dbc5ac",
+          "#f5ede4"
+        ]
+      },
+      "line-cses": {
+        "role": "secondary",
+        "displayName": "CSES Line Violet",
+        "canonical": "#5a47c2",
+        "tonalRamp": [
+          "#0a0916",
+          "#221e48",
+          "#3d3382",
+          "#5b49c1",
+          "#7a6de8",
+          "#9c99f2",
+          "#c3c3f9",
+          "#ecedfe"
+        ]
+      },
+      "none": {
+        "role": "neutral",
+        "displayName": "No-Line Grey",
+        "canonical": "#9aa1aa",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232528",
+          "#3e4248",
+          "#5c626a",
+          "#7c838b",
+          "#a1a5ac",
+          "#c6c9cd",
+          "#edeef0"
+        ]
+      },
+      "ground-dark": {
+        "role": "neutral",
+        "displayName": "Enamel Ground (dark)",
+        "canonical": "#0d1218",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232528",
+          "#3e4247",
+          "#5c6269",
+          "#7c838b",
+          "#a1a5ab",
+          "#c6c9cd",
+          "#edeef0"
+        ]
+      },
+      "sheet-dark": {
+        "role": "neutral",
+        "displayName": "Sheet White (dark)",
+        "canonical": "#141b24",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#222529",
+          "#3d424a",
+          "#5a626d",
+          "#7a838f",
+          "#9fa6ae",
+          "#c5c9cf",
+          "#edeef0"
+        ]
+      },
+      "sheet-2-dark": {
+        "role": "neutral",
+        "displayName": "Sheet Wash (dark)",
+        "canonical": "#18212b",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#22252a",
+          "#3c434b",
+          "#58626e",
+          "#798490",
+          "#9ea6af",
+          "#c5cacf",
+          "#edeff1"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "#e7ebf0",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#404245",
+          "#5e6266",
+          "#7f8387",
+          "#a3a5a8",
+          "#c8c9cb",
+          "#eeeeef"
+        ]
+      },
+      "ink-2-dark": {
+        "role": "neutral",
+        "displayName": "Ink 2 (dark)",
+        "canonical": "#c3cbd5",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232528",
+          "#3e4248",
+          "#5b626a",
+          "#7c838c",
+          "#a0a6ac",
+          "#c6c9cd",
+          "#edeef0"
+        ]
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted (dark)",
+        "canonical": "#94a0ad",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#22252a",
+          "#3c434b",
+          "#58626e",
+          "#788490",
+          "#9ea6af",
+          "#c5cacf",
+          "#edeff1"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "#263241",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#21252b",
+          "#3a434e",
+          "#556273",
+          "#768495",
+          "#9ca6b3",
+          "#c4cad2",
+          "#eceff2"
+        ]
+      },
+      "rule-strong-dark": {
+        "role": "neutral",
+        "displayName": "Strong Hairline (dark)",
+        "canonical": "#364557",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#20262c",
+          "#39434f",
+          "#536376",
+          "#748498",
+          "#9aa6b5",
+          "#c3cad3",
+          "#eceff2"
+        ]
+      },
+      "band-dark": {
+        "role": "primary",
+        "displayName": "Transit Navy (dark)",
+        "canonical": "#132c52",
+        "tonalRamp": [
+          "#080b10",
+          "#1c2534",
+          "#31435e",
+          "#47628c",
+          "#6784af",
+          "#91a6c7",
+          "#bdcade",
+          "#eaeff6"
+        ]
+      },
+      "band-ink-dark": {
+        "role": "primary",
+        "displayName": "Band Ink (dark)",
+        "canonical": "#eef1f5",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242526",
+          "#404244",
+          "#5f6165",
+          "#808286",
+          "#a3a5a8",
+          "#c8c9cb",
+          "#eeeeef"
+        ]
+      },
+      "band-muted-dark": {
+        "role": "primary",
+        "displayName": "Band Muted (dark)",
+        "canonical": "#8fa1b8",
+        "tonalRamp": [
+          "#090b0e",
+          "#20262d",
+          "#384351",
+          "#526377",
+          "#73849a",
+          "#9aa6b6",
+          "#c2cad4",
+          "#eceff2"
+        ]
+      },
+      "track-dark": {
+        "role": "neutral",
+        "displayName": "Track Ink (dark)",
+        "canonical": "#c9d2dc",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232528",
+          "#3d4348",
+          "#5a626b",
+          "#7b838c",
+          "#a0a6ac",
+          "#c6c9ce",
+          "#edeef0"
+        ]
+      },
+      "done-dark": {
+        "role": "primary",
+        "displayName": "Signal Green (dark)",
+        "canonical": "#34b06e",
+        "tonalRamp": [
+          "#040e07",
+          "#042d18",
+          "#03502c",
+          "#067442",
+          "#179b5b",
+          "#6eb889",
+          "#abd5b9",
+          "#e4f3e8"
+        ]
+      },
+      "done-ink-dark": {
+        "role": "primary",
+        "displayName": "Done Ink (dark)",
+        "canonical": "#06210f",
+        "tonalRamp": [
+          "#090c0a",
+          "#1e2820",
+          "#354739",
+          "#4d6954",
+          "#6e8b74",
+          "#96ab9b",
+          "#c0cdc3",
+          "#ebf0ec"
+        ]
+      },
+      "done-soft-dark": {
+        "role": "primary",
+        "displayName": "Done Wash (dark)",
+        "canonical": "#10291c",
+        "tonalRamp": [
+          "#090c0a",
+          "#1e2822",
+          "#35473d",
+          "#4e6859",
+          "#6f8a7a",
+          "#97ab9f",
+          "#c1cdc5",
+          "#ebf0ed"
+        ]
+      },
+      "done-text-dark": {
+        "role": "primary",
+        "displayName": "Done Text Green (dark)",
+        "canonical": "#5fd394",
+        "tonalRamp": [
+          "#040e08",
+          "#052d19",
+          "#01502e",
+          "#067446",
+          "#1a9a60",
+          "#6eb88d",
+          "#abd5ba",
+          "#e4f3e9"
+        ]
+      },
+      "attempt-dark": {
+        "role": "tertiary",
+        "displayName": "Attempt Amber (dark)",
+        "canonical": "#e8a547",
+        "tonalRamp": [
+          "#100a03",
+          "#352001",
+          "#5b3a02",
+          "#855604",
+          "#b17300",
+          "#c99c61",
+          "#e0c4a2",
+          "#f7ede0"
+        ]
+      },
+      "attempt-soft-dark": {
+        "role": "tertiary",
+        "displayName": "Attempt Wash (dark)",
+        "canonical": "#2e2213",
+        "tonalRamp": [
+          "#0c0b09",
+          "#29241e",
+          "#494035",
+          "#6c5f4e",
+          "#8e806f",
+          "#aea397",
+          "#cfc8c0",
+          "#f0eeeb"
+        ]
+      },
+      "bad-dark": {
+        "role": "tertiary",
+        "displayName": "Fault Red (dark)",
+        "canonical": "#f2877c",
+        "tonalRamp": [
+          "#130807",
+          "#3b1916",
+          "#6b2b26",
+          "#9e3d37",
+          "#c46057",
+          "#d98f86",
+          "#ebbcb6",
+          "#fceae7"
+        ]
+      },
+      "bad-soft-dark": {
+        "role": "tertiary",
+        "displayName": "Fault Wash (dark)",
+        "canonical": "#321816",
+        "tonalRamp": [
+          "#0e0a0a",
+          "#2d2221",
+          "#513c3a",
+          "#775855",
+          "#9a7976",
+          "#b79e9c",
+          "#d4c5c3",
+          "#f3edec"
+        ]
+      },
+      "focus-dark": {
+        "role": "tertiary",
+        "displayName": "Platform Orange (dark)",
+        "canonical": "#f59e4a",
+        "tonalRamp": [
+          "#120903",
+          "#391d02",
+          "#623500",
+          "#8d5004",
+          "#bc6b00",
+          "#d29762",
+          "#e6c1a3",
+          "#faece0"
+        ]
+      },
+      "primary-dark": {
+        "role": "primary",
+        "displayName": "Transit Navy (action) (dark)",
+        "canonical": "#24508f",
+        "tonalRamp": [
+          "#070b12",
+          "#16253c",
+          "#25426c",
+          "#3561a0",
+          "#5683c5",
+          "#86a7d7",
+          "#b6cbe8",
+          "#e7effa"
+        ]
+      },
+      "primary-hover-dark": {
+        "role": "primary",
+        "displayName": "Transit Navy Hover (dark)",
+        "canonical": "#2d60a8",
+        "tonalRamp": [
+          "#060b13",
+          "#14253e",
+          "#214270",
+          "#2e60a7",
+          "#5083cc",
+          "#82a7dd",
+          "#b4cbec",
+          "#e7effc"
+        ]
+      },
+      "line-cb-dark": {
+        "role": "secondary",
+        "displayName": "Codebreaker Line Blue (dark)",
+        "canonical": "#5b8ff0",
+        "tonalRamp": [
+          "#060b15",
+          "#132444",
+          "#203f7b",
+          "#2d5cb6",
+          "#4d7fdd",
+          "#7fa5e9",
+          "#b3caf4",
+          "#e6efff"
+        ]
+      },
+      "line-moj-dark": {
+        "role": "secondary",
+        "displayName": "MarisaOJ Line Magenta (dark)",
+        "canonical": "#e0619c",
+        "tonalRamp": [
+          "#13070c",
+          "#3e1428",
+          "#6e1f47",
+          "#a32a68",
+          "#ca4f8a",
+          "#de85ab",
+          "#efb7cc",
+          "#fde8f0"
+        ]
+      },
+      "line-atc-dark": {
+        "role": "secondary",
+        "displayName": "AtCoder Line Ochre (dark)",
+        "canonical": "#c98d35",
+        "tonalRamp": [
+          "#100a04",
+          "#342104",
+          "#5c3a00",
+          "#855601",
+          "#ae7517",
+          "#c79d66",
+          "#dec5a5",
+          "#f6ede1"
+        ]
+      },
+      "line-cses-dark": {
+        "role": "secondary",
+        "displayName": "CSES Line Violet (dark)",
+        "canonical": "#8f7ff0",
+        "tonalRamp": [
+          "#0b0915",
+          "#241e43",
+          "#40347a",
+          "#5f4cb5",
+          "#7f6fdc",
+          "#a199e9",
+          "#c6c3f3",
+          "#edecff"
+        ]
+      },
+      "none-dark": {
+        "role": "neutral",
+        "displayName": "No-Line Grey (dark)",
+        "canonical": "#5e6a78",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#21252a",
+          "#3b434c",
+          "#576270",
+          "#778492",
+          "#9da6b1",
+          "#c4cad0",
+          "#edeff1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Route headline 'N of 11 topics complete' only; 24px at <=760px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Dialog titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Topic names (19px) and panel titles (18px)."
+      },
+      "station": {
+        "displayName": "Station",
+        "purpose": "Station names under roundels; 2-line clamp, 1-line 15px on mobile."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Station numbers, progress counts; tabular."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, tabular numerals on."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Meta, status, stamps, notes."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "All button labels; 15px big/block, 13px small."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase condensed control labels and in-topic section dividers (12.5px)."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Answer text, problem-set editor, submission IDs, log (11.5px)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dialog-lift",
+        "value": "0 1px 2px rgb(14 34 64 / .06), 0 8px 24px -12px rgb(14 34 64 / .18)",
+        "purpose": "Dialogs only (light)."
+      },
+      {
+        "name": "dialog-lift-dark",
+        "value": "0 1px 2px rgb(0 0 0 / .3), 0 10px 28px -12px rgb(0 0 0 / .6)",
+        "purpose": "Dialogs only (dark)."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid var(--focus); outline-offset: 2px (fields: -1px)",
+        "purpose": "Every interactive element; orange, never a line colour."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-arrive",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Station fill wipe, roundel hover scale, disclosure chevron."
+      },
+      {
+        "name": "station-fill",
+        "value": "900ms ease-arrive, stagger 110ms per station",
+        "purpose": "Signature: newly completed stations fill green once after a scan."
+      },
+      {
+        "name": "state-fade",
+        "value": ".15s",
+        "purpose": "Button background/border/colour transitions."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "1ms",
+        "purpose": "All animation and transition collapsed under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack-aside",
+        "value": "1080px"
+      },
+      {
+        "name": "strip-map",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "One per region: Auto-detect, Copy all, Save, Start scan.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Auto-detect</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:34px;padding:0 14px;font:600 14px/1 \"Barlow\",\"Segoe UI\",system-ui,sans-serif;border:1px solid;border-radius:6px;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid #c2410c;outline-offset:2px}.ds-btn-primary{background:#0e2240;color:#fff;border-color:#0e2240}.ds-btn-primary:hover{background:#1a3560;border-color:#1a3560}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Cancel, per-topic Copy lines (small).",
+      "html": "<button class=\"ds-btn2\">Copy 3 lines</button>",
+      "css": ".ds-btn2{display:inline-flex;align-items:center;height:28px;padding:0 10px;font:600 13px/1 \"Barlow\",system-ui,sans-serif;color:#16202c;background:#fff;border:1px solid #c4bfb2;border-radius:6px;cursor:pointer;transition:border-color .15s}.ds-btn2:hover{border-color:#3a4553}.ds-btn2:active{transform:translateY(1px)}.ds-btn2:focus-visible{outline:2px solid #c2410c;outline-offset:2px}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive; only behind the Saved results disclosure.",
+      "html": "<button class=\"ds-btn-danger\">Forget all saved results</button>",
+      "css": ".ds-btn-danger{height:34px;padding:0 14px;font:600 14px/1 \"Barlow\",system-ui,sans-serif;color:#b42318;background:transparent;border:1px solid color-mix(in srgb,#b42318 45%,transparent);border-radius:6px;cursor:pointer;transition:background-color .15s,border-color .15s}.ds-btn-danger:hover{background:#fbe6e3;border-color:#b42318}.ds-btn-danger:focus-visible{outline:2px solid #c2410c;outline-offset:2px}"
+    },
+    {
+      "name": "Segmented Time Frame",
+      "kind": "input",
+      "refersTo": "segmented-option-selected",
+      "description": "Radiogroup with roving tabindex; selected option inverts to ink.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button role=\"radio\" aria-checked=\"true\">This week</button><button role=\"radio\" aria-checked=\"false\" tabindex=\"-1\">Last week</button><button role=\"radio\" aria-checked=\"false\" tabindex=\"-1\">Custom</button></div>",
+      "css": ".ds-seg{display:inline-flex;gap:2px;padding:2px;border:1px solid #c4bfb2;border-radius:6px;background:#fff}.ds-seg button{height:30px;padding:0 12px;font:500 14px/1 \"Barlow\",system-ui,sans-serif;color:#3a4553;background:transparent;border:0;border-radius:4px;cursor:pointer}.ds-seg button:hover{background:#f8f7f3;color:#16202c}.ds-seg button[aria-checked=true]{background:#16202c;color:#fff;font-weight:600}.ds-seg button:focus-visible{outline:2px solid #c2410c;outline-offset:2px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Usernames, dates, threshold.",
+      "html": "<input class=\"ds-input\" placeholder=\"username\">",
+      "css": ".ds-input{font:400 14px/1.3 \"Barlow\",system-ui,sans-serif;color:#16202c;background:#fff;border:1px solid #c4bfb2;border-radius:6px;padding:7px 9px}.ds-input:hover{border-color:#3a4553}.ds-input:focus-visible{outline:2px solid #c2410c;outline-offset:-1px;border-color:#c2410c}.ds-input::placeholder{color:#5d6672}"
+    },
+    {
+      "name": "Line Code Chips",
+      "kind": "chip",
+      "refersTo": "line-code-chip",
+      "description": "Judge identity; colour never carries state.",
+      "html": "<span class=\"ds-code\" style=\"background:#1f5fd6\">CB</span> <span class=\"ds-code\" style=\"background:#b4306e\">MOJ</span> <span class=\"ds-code\" style=\"background:#8a5a10\">ATC</span> <span class=\"ds-code\" style=\"background:#5a47c2\">CSES</span> <span class=\"ds-code ds-none\">CF</span>",
+      "css": ".ds-code{display:inline-grid;place-items:center;min-width:38px;height:20px;padding:0 6px;font:700 11.5px/1 \"Barlow Semi Condensed\",\"Barlow\",system-ui,sans-serif;letter-spacing:.04em;color:#fff;border-radius:3px}.ds-none{background:transparent;color:#5d6672;box-shadow:inset 0 0 0 1px #c4bfb2}"
+    },
+    {
+      "name": "Navy Band",
+      "kind": "nav",
+      "refersTo": "band",
+      "description": "Shell header: mark, name, set meta, Settings.",
+      "html": "<header class=\"ds-band\"><svg class=\"ds-mark\" viewBox=\"0 0 24 24\"><path d=\"M1 12h22\"/><circle cx=\"12\" cy=\"12\" r=\"6.5\"/></svg><span class=\"ds-brand\">Submission Finder</span><span class=\"ds-meta\">133 problems · 11 topics</span><button class=\"ds-onband\">Settings</button></header>",
+      "css": ".ds-band{display:flex;align-items:center;gap:18px;height:58px;padding:0 28px;background:#0e2240;color:#f4f2ec}.ds-mark{width:26px;height:26px;fill:#0e2240;stroke:#f4f2ec;stroke-width:2.6}.ds-mark path{stroke:#12804a;stroke-width:3}.ds-brand{font:700 20px/1 \"Barlow Semi Condensed\",\"Barlow\",system-ui,sans-serif}.ds-meta{margin-right:auto;padding-left:18px;border-left:1px solid rgb(255 255 255/.16);color:#a9b6c8;font:13px \"Barlow\",system-ui,sans-serif}.ds-onband{height:34px;padding:0 14px;font:600 14px/1 \"Barlow\",system-ui,sans-serif;color:#f4f2ec;background:transparent;border:1px solid rgb(255 255 255/.22);border-radius:6px;cursor:pointer}.ds-onband:hover{background:rgb(255 255 255/.08);border-color:rgb(255 255 255/.45)}.ds-onband:focus-visible{outline:2px solid #c2410c;outline-offset:2px}"
+    },
+    {
+      "name": "The Line",
+      "kind": "custom",
+      "refersTo": "roundel",
+      "description": "Signature: ink track through roundels; done fills green, next stop is solid ink with a NEXT tag.",
+      "html": "<ol class=\"ds-line\"><li class=\"done\"><span class=\"r\">0</span><span class=\"n\">Basics</span><span class=\"c\">5/5</span></li><li class=\"done\"><span class=\"r\">1</span><span class=\"n\">Sorting</span><span class=\"c\">5/5</span></li><li class=\"next\"><span class=\"r\">2</span><span class=\"n\">Prefix sums</span><span class=\"c\">3/5<b>Next</b></span></li><li><span class=\"r\">3</span><span class=\"n\">DS1</span><span class=\"c\">0/5</span></li></ol>",
+      "css": ".ds-line{--n:4;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),1fr);position:relative;font-family:\"Barlow Semi Condensed\",\"Barlow\",system-ui,sans-serif}.ds-line::before{content:\"\";position:absolute;height:6px;border-radius:3px;top:15px;left:12.5%;right:12.5%;background:#16202c}.ds-line li{display:flex;flex-direction:column;align-items:center;gap:7px;position:relative}.ds-line .r{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;border:4px solid #16202c;color:#16202c;font:700 16px/1 inherit;box-sizing:border-box;transition:transform .2s cubic-bezier(.16,1,.3,1)}.ds-line li:hover .r{transform:scale(1.1)}.ds-line .n{font:600 14px/1.15 inherit;color:#5d6672}.ds-line .c{font:600 13px/1 inherit;color:#5d6672}.ds-line .done .r{background:#12804a;border-color:#12804a;color:#fff}.ds-line .done .n{color:#16202c}.ds-line .done .c{color:#0e6b3d}.ds-line .next .r{background:#16202c;color:#fff}.ds-line .next .n{color:#16202c}.ds-line b{margin-left:5px;padding:2px 5px 1px;border-radius:3px;font:700 11px/1 inherit;letter-spacing:.06em;text-transform:uppercase;background:#16202c;color:#fff}"
+    },
+    {
+      "name": "Topic Card with Stamped Rows",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Topic head with roundel and count; rows stamp every state.",
+      "html": "<section class=\"ds-topic\"><header><span class=\"ds-rd\">2</span><h3>Prefix sums</h3><span class=\"ds-pg\"><b>3/5</b> solved</span></header><ul><li class=\"ac\"><i></i><a>Static Range Sum</a><span class=\"ds-s\"><span class=\"ds-id\">#4821</span> 2 Dec</span></li><li class=\"att\"><i></i><a>Forest Queries</a><span class=\"ds-s\"><span class=\"ds-v\">WA</span> <span class=\"ds-id\">#4790</span></span></li><li class=\"fail\"><i></i><a>Subarray Sums</a><span class=\"ds-s ds-bad\">CSES failed</span></li><li class=\"unk\"><i></i><a>Range Xor</a><span class=\"ds-s\">MarisaOJ not checked</span></li></ul></section>",
+      "css": ".ds-topic{background:#fff;border:1px solid #dcd8ce;border-radius:4px;font:400 15px/1.45 \"Barlow\",system-ui,sans-serif;color:#16202c}.ds-topic header{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid #dcd8ce}.ds-rd{display:grid;place-items:center;width:30px;height:30px;box-sizing:border-box;border-radius:50%;border:3px solid #16202c;font:700 14px/1 \"Barlow Semi Condensed\",sans-serif}.ds-topic h3{margin:0;flex:1;font:700 19px/1.15 \"Barlow Semi Condensed\",sans-serif}.ds-pg{font-size:14px;color:#5d6672}.ds-pg b{font:700 17px/1 \"Barlow Semi Condensed\",sans-serif;color:#16202c}.ds-topic ul{list-style:none;margin:0;padding:4px 0 6px}.ds-topic li{display:grid;grid-template-columns:16px 1fr auto;align-items:center;gap:12px;min-height:32px;padding:5px 18px;box-sizing:border-box}.ds-topic li:hover{background:#f8f7f3}.ds-topic i{width:14px;height:14px;box-sizing:border-box;border-radius:50%;border:2px solid #c4bfb2}.ds-topic .ac i{background:#12804a;border-color:#12804a}.ds-topic .att i{border-color:#a35f00;background:#fbefd9}.ds-topic .unk i{border-style:dashed;border-color:#9aa1aa}.ds-topic .fail i{border-style:dashed;border-color:#b42318}.ds-topic a{font-weight:500}.ds-s{font-size:13px;color:#5d6672}.ds-id{font:500 12.5px/1 \"Cascadia Mono\",ui-monospace,monospace;color:#16202c}.ds-topic .ac .ds-id{color:#0e6b3d}.ds-v{color:#a35f00;font-weight:600}.ds-bad{color:#b42318}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Metro Line",
+    "overview": "The interface is transit signage. Progress is drawn as a route diagram: an ink track running through one roundel per topic, each roundel filling signal green when its topic reaches the target. A deep transit-navy band carries the shell, the ground is warm enamel white, and every judge has its own line-code colour, the way a metro map gives each line a code and a colour. The page is a working tool you open once a week before a deadline, so it is dense, flat and legible first. The diagram is the only flourish.\n\nEverything is set in one family: Barlow Semi Condensed for signage (headings, station names and numerals, line codes, labels) and Barlow for running text, with tabular numerals throughout so counts line up. Surfaces are flat sheets on hairline rules with small corners. The only shadow is on dialogs. There is no glass and no gradient, and no state is shown by colour alone: every status also has a marker shape, a word, or both.\n\nStates are stamped, never hidden. A problem whose judge was not checked or failed keeps its row and carries a dashed marker plus a plain-words stamp (\"MarisaOJ not checked\", \"CSES failed\"), and a failed re-scan keeps the earlier results visible.",
+    "keyCharacteristics": [
+      "A route diagram (track, roundels, five-pip tallies) is the primary progress display. There are no stat tiles or rings.",
+      "A navy band shell over a warm enamel ground, with white sheets drawn in hairline rules.",
+      "Signal green means done and is used for nothing else.",
+      "Each judge has a fixed line-code colour chip: CB, MOJ, ATC, CSES.",
+      "Condensed signage type, tabular numerals, and mono for URLs and IDs.",
+      "Small corners (3/4/6px). Flat at rest, and only dialogs lift.",
+      "Full light and dark themes are driven by `prefers-color-scheme`."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Green Rule",
+        "body": "Green means \"this reached the target\" and nothing else. In-progress tally pips are ink, not green. Green appears only when a topic is done or a problem is accepted.",
+        "section": "colors"
+      },
+      {
+        "name": "The Line Code Rule",
+        "body": "Judge colours identify judges and never carry state. A failed judge is red through its stamp text and marker, not through a change to its chip.",
+        "section": "colors"
+      },
+      {
+        "name": "The Focus Is Not a Line Rule",
+        "body": "Focus uses Platform Orange (focus / focus-dark) as a 2px outline with a 2px offset (inset −1px on fields). It must never reuse a line-code hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Signage Rule",
+        "body": "Anything a rider would read off a sign (headings, station names, numerals, line codes, labels) is set in Barlow Semi Condensed. Running text and controls are set in Barlow.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "`font-variant-numeric: tabular-nums` is set on the body, so every count, date and tally lines up.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Sheet Rule",
+        "body": "Cards, panels and the route strip have no shadow. Use a border and a tonal step. Shadow is reserved for things that float above the page.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Dashed Means Unknown Rule",
+        "body": "A dashed stroke means \"not known\": an unchecked or unsupported problem marker, a failed-judge marker (in red), or the empty problem-set box. A solid stroke means a known state.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do show progress as stations on a line, with roundels, an ink track and tallies drawn at one fixed scale per topic.",
+      "Do reserve Signal Green for \"reached the target\" or \"accepted\".",
+      "Do stamp every non-result with its reason in words, plus a dashed marker for unknown states.",
+      "Do keep destructive actions behind a disclosure and apart from routine actions, in the danger button style.",
+      "Do set signage text in Barlow Semi Condensed and keep numerals tabular.",
+      "Do use 4px corners on containers, 6px on controls and 3px on tags.",
+      "Do use the orange focus ring (focus / focus-dark) on every interactive element."
+    ],
+    "donts": [
+      "Don't use hero metric tiles, card grids of stats, or progress rings for progress. The line is the display.",
+      "Don't put shadows on cards, panels or the route strip. Only dialogs lift.",
+      "Don't use glass, blur or gradients anywhere.",
+      "Don't reuse a judge's line colour for state, emphasis or focus.",
+      "Don't hide a problem or a judge's earlier results because a scan failed or never ran.",
+      "Don't load remote fonts or scripts. Fonts are bundled."
+    ]
+  }
+}

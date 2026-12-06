@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submission Finder</title>
+  <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="band">
+    <div class="band-in">
+      <a class="brand" href="#top" aria-label="Submission Finder">
+        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h22"/><circle cx="12" cy="12" r="6.5"/></svg>
+        <span class="brand-name">Submission Finder</span>
+      </a>
+      <span id="setName" class="band-meta"></span>
+      <button id="openSettings" class="btn on-band" type="button">
+        <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h8M15 5.5h2M3 14.5h2M9 14.5h8"/><circle cx="13" cy="5.5" r="2"/><circle cx="7" cy="14.5" r="2"/></svg>
+        Settings
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <!-- Time frame: scopes everything below it -->
+    <section class="bar" aria-label="Time frame">
+      <div class="bar-range">
+        <span class="bar-label" id="tfLabel">Time frame</span>
+        <div class="seg" id="presets" role="radiogroup" aria-labelledby="tfLabel"></div>
+        <div class="custom" id="customRange" hidden>
+          <label>From <input type="date" id="fromDate"></label>
+          <label>To <input type="date" id="toDate"></label>
+        </div>
+      </div>
+      <button id="detect" class="btn primary big" type="button">Auto-detect</button>
+    </section>
+
+    <p id="alert" class="alert" role="status" hidden></p>
+
+    <!-- The line: one station per topic -->
+    <section class="route" aria-labelledby="routeTitle">
+      <div class="route-head">
+        <h1 id="routeTitle"></h1>
+        <p id="rangeText" class="route-sub"></p>
+      </div>
+      <ol class="line" id="line"></ol>
+    </section>
+
+    <div class="work">
+      <section class="topics" id="topics" aria-label="Topics"></section>
+
+      <aside class="side">
+        <section class="panel answer" aria-labelledby="answerTitle">
+          <div class="panel-head">
+            <h2 id="answerTitle">Answer to paste</h2>
+            <span id="lineCount" class="count-note"></span>
+          </div>
+          <textarea id="output" rows="9" readonly spellcheck="false"
+            placeholder="Nothing yet. Press Auto-detect and your solved problems appear here as Title – URL lines."></textarea>
+          <button id="copyAll" class="btn primary block" type="button">Copy all</button>
+        </section>
+
+        <section class="panel sources" aria-labelledby="sourcesTitle">
+          <div class="panel-head"><h2 id="sourcesTitle">Sources</h2></div>
+          <ul id="sites" class="site-list"></ul>
+          <details class="log">
+            <summary>Scan log</summary>
+            <pre id="log"></pre>
+          </details>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Username prompt -->
+  <dialog id="userDialog" aria-labelledby="userTitle">
+    <form method="dialog" id="userForm">
+      <h2 id="userTitle">Your usernames</h2>
+      <p class="dlg-sub">Saved for next time. Leave a site blank to skip it.</p>
+      <div id="userFields" class="ufields"></div>
+      <p class="dlg-note">Codebreaker usernames are case-sensitive. MarisaOJ and CSES read your own submissions, so you must be logged in to them in this Chrome.</p>
+      <div class="dialog-actions">
+        <button value="ok" class="btn primary" id="startScan">Start scan</button>
+        <button value="cancel" formnovalidate class="btn">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Settings -->
+  <dialog id="settingsDialog" class="wide" aria-labelledby="settingsTitle">
+    <form method="dialog" id="settingsForm">
+      <h2 id="settingsTitle">Settings</h2>
+      <div class="set-grid">
+        <label class="field">
+          <span>Problems needed per topic</span>
+          <input type="number" id="threshold" min="1" max="99" value="5">
+        </label>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="cppOnly"> Only count C++ submissions</label>
+          <label class="check"><input type="checkbox" id="includeAttempts"> Put unaccepted attempts in the answer too</label>
+        </div>
+      </div>
+      <label class="field">
+        <span>Problem set</span>
+        <textarea id="problemSet" rows="13" spellcheck="false"></textarea>
+      </label>
+      <p class="dlg-note">One problem per line: <code>Title⇥URL</code>. <code># Name</code> starts a topic, <code>## Name</code> a section inside it.
+        <button type="button" id="resetSet" class="linkish">Reset to built-in list</button></p>
+      <details class="danger-zone">
+        <summary>Saved results</summary>
+        <p class="dlg-note">Results are kept for your 12 most recent time frames.</p>
+        <button type="button" id="clearResults" class="btn danger">Forget all saved results</button>
+      </details>
+      <div class="dialog-actions">
+        <button value="ok" class="btn primary">Save</button>
+        <button value="cancel" formnovalidate class="btn">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

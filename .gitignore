@@ -1,0 +1,6 @@
+vscode-submitter/
+.impeccable/review/
+.impeccable/hook.cache.json
+.impeccable/questions/
+node_modules/
+.claude/settings.local.json
