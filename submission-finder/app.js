@@ -1,6 +1,8 @@
 import { parseProblemSet } from "./lib/parse.js";
 import { JUDGES } from "./lib/judges.js";
 import { makeFetcher } from "./lib/fetcher.js";
+import { buildDocx } from "./lib/docx.js";
+import { collectEvidence } from "./lib/evidence.js";
 import { DEFAULT_PROBLEM_SET, FIRST_TOPIC_NAME } from "./problems.js";
 
 const $ = (id) => document.getElementById(id);
@@ -148,18 +150,33 @@ function currentHits() {
   return hits;
 }
 
+// The homework form takes Codebreaker problems as "Title – URL" lines and
+// every other judge as a Word document (name, AC code, AC screenshot).
 function answerLines(problems, hits) {
   const seen = new Set();
   const lines = [];
   for (const p of problems) {
     const h = hits[p.key];
-    if (!h || seen.has(p.key)) continue;
+    if (!h || seen.has(p.key) || p.judge !== "codebreaker") continue;
     if (h.state === "ac" || (state.settings.includeAttempts && h.state === "attempt")) {
       seen.add(p.key);
       lines.push(`${p.title} – ${h.url}`);
     }
   }
   return lines;
+}
+
+/** Accepted non-Codebreaker problems, in problem-set order, for the Word document. */
+function docItems(hits = currentHits()) {
+  const seen = new Set();
+  const items = [];
+  for (const p of topics.flatMap((t) => t.problems)) {
+    const h = hits[p.key];
+    if (!h || h.state !== "ac" || !p.judge || p.judge === "codebreaker" || seen.has(p.key)) continue;
+    seen.add(p.key);
+    items.push({ title: p.title, judge: p.judge, problemUrl: p.url, subUrl: h.url });
+  }
+  return items;
 }
 
 // ------------------------------------------------------------------ rendering
@@ -355,6 +372,7 @@ function renderTopics() {
   $("output").value = all.join("\n");
   $("lineCount").textContent = all.length ? plural(all.length, "line") : "";
   $("copyAll").disabled = !all.length;
+  renderDocPanel();
 }
 
 function renderAll() {
@@ -365,6 +383,83 @@ function renderAll() {
   renderTopics();
   $("detect").disabled = state.running;
   $("detect").textContent = state.running ? "Scanning…" : "Auto-detect";
+}
+
+const doc = { busy: false, status: "", cls: "" };
+
+function renderDocPanel() {
+  const items = docItems();
+  const byJudge = Object.keys(JUDGES).filter((j) => j !== "codebreaker")
+    .map((j) => [JUDGES[j].label, items.filter((i) => i.judge === j).length]).filter(([, n]) => n);
+  $("docCount").textContent = items.length ? plural(items.length, "problem") : "";
+  $("docSummary").textContent = items.length
+    ? `Accepted in this time frame: ${byJudge.map(([l, n]) => `${n} on ${l}`).join(", ")}.`
+    : "No accepted MarisaOJ, AtCoder or CSES problems in this time frame yet.";
+  $("makeDoc").disabled = doc.busy || state.running || !items.length;
+  $("makeDoc").textContent = doc.busy ? "Making document…" : "Make Word document";
+  $("docStatus").textContent = doc.status;
+  $("docStatus").className = `doc-status ${doc.cls}`;
+  $("docStatus").hidden = !doc.status;
+}
+
+function setDocStatus(status, cls = "") {
+  Object.assign(doc, { status, cls });
+  renderDocPanel();
+}
+
+function download(bytes, name) {
+  const url = URL.createObjectURL(new Blob([bytes], {
+    type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }));
+  const a = el("a", { href: url, download: name });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+async function makeDoc() {
+  const items = docItems();
+  if (!items.length || doc.busy) return;
+  // Screenshots of other sites' pages need this permission (asked only once).
+  const granted = await chrome.permissions.request({ origins: ["<all_urls>"] });
+  if (!granted) {
+    setDocStatus("Screenshots need permission to capture the submission pages. Press the button again and choose Allow.", "err");
+    return;
+  }
+  doc.busy = true;
+  setDocStatus("A window opens and steps through your submissions. Leave it on screen until it closes.");
+  try {
+    const done = await collectEvidence(items, {
+      onProgress: (i, it) => setDocStatus(`Reading ${i + 1} of ${items.length}: ${it.title}. Leave the new window on screen.`),
+      onNeedsUser: showAlert,
+      onLog: (m) => log(`Word document: ${m}`),
+    });
+    const range = currentRange();
+    const preset = PRESETS.find(([k]) => k === state.rangeChoice.preset)?.[1] || "";
+    const judges = [...new Set(done.map((d) => JUDGES[d.judge].label))].join(", ");
+    const bytes = buildDocx({
+      title: `Homework – ${preset === "Custom" ? rangeLabel(range) : preset}`,
+      subtitle: `${rangeLabel(range)} · ${plural(done.length, "problem")} from ${judges}`,
+      items: done.map((d, i) => ({
+        heading: `${i + 1}. ${d.title}`,
+        links: [{ label: "Problem", url: d.problemUrl }, { label: "Submission", url: d.subUrl }],
+        code: d.code, image: d.image, imageNote: d.imageNote,
+      })),
+    });
+    const name = `Homework ${isoDate(new Date())}.docx`;
+    download(bytes, name);
+    const gaps = done.filter((d) => !d.code || !d.image).length;
+    setDocStatus(gaps
+      ? `Saved "${name}" to Downloads. ${plural(gaps, "problem")} still need${gaps === 1 ? "s" : ""} code or a screenshot added by hand; look for the red notes.`
+      : `Saved "${name}" to Downloads. Upload it in the form's "other online judges" option.`, gaps ? "warn" : "ok");
+  } catch (e) {
+    log(`Word document failed: ${e.stack || e.message}`);
+    setDocStatus(`Couldn't make the document: ${e.message}`, "err");
+  } finally {
+    doc.busy = false;
+    showAlert("");
+    renderDocPanel();
+  }
 }
 
 function showAlert(msg) {
@@ -460,6 +555,7 @@ async function detect() {
 
 $("detect").addEventListener("click", detect);
 $("copyAll").addEventListener("click", (e) => copy($("output").value, e.currentTarget));
+$("makeDoc").addEventListener("click", makeDoc);
 
 // ------------------------------------------------------------------ settings
 

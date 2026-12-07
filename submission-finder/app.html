@@ -54,12 +54,24 @@
       <aside class="side">
         <section class="panel answer" aria-labelledby="answerTitle">
           <div class="panel-head">
-            <h2 id="answerTitle">Answer to paste</h2>
+            <h2 id="answerTitle">Codebreaker answer</h2>
             <span id="lineCount" class="count-note"></span>
           </div>
-          <textarea id="output" rows="9" readonly spellcheck="false"
-            placeholder="Nothing yet. Press Auto-detect and your solved problems appear here as Title – URL lines."></textarea>
+          <p class="panel-note">For the form's Codebreaker option: one Title – URL line per solved problem.</p>
+          <textarea id="output" rows="8" readonly spellcheck="false"
+            placeholder="Nothing yet. Press Auto-detect and your solved Codebreaker problems appear here."></textarea>
           <button id="copyAll" class="btn primary block" type="button">Copy all</button>
+        </section>
+
+        <section class="panel worddoc" aria-labelledby="docTitle">
+          <div class="panel-head">
+            <h2 id="docTitle">Other judges: Word document</h2>
+            <span id="docCount" class="count-note"></span>
+          </div>
+          <p class="panel-note">For MarisaOJ, AtCoder and CSES: one document with each problem's name, AC code and a screenshot of the AC status.</p>
+          <p id="docSummary" class="doc-summary"></p>
+          <button id="makeDoc" class="btn primary block" type="button">Make Word document</button>
+          <p id="docStatus" class="doc-status" role="status" hidden></p>
         </section>
 
         <section class="panel sources" aria-labelledby="sourcesTitle">
