@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Submission Finder",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Finds your latest submission per homework problem on Codebreaker, MarisaOJ, AtCoder and CSES, and makes the Word document for the other judges.",
   "action": {
     "default_title": "Submission Finder"

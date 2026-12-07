@@ -88,17 +88,29 @@ export function makeFetcher({ onNeedsUser, onLog } = {}) {
             needsTab.add(origin);
             break;
           }
-          if (r.status < 500) return { text, url: r.url, status: r.status };
+          // 403/429 from Cloudflare without a challenge page means "not from here";
+          // a real tab on the site usually gets through.
+          if (r.status < 500 && r.status !== 403 && r.status !== 429) return { text, url: r.url, status: r.status };
           failure = `HTTP ${r.status}`;
         } catch (e) {
           failure = e.message;
         }
-        if (attempt >= 4) throw new Error(`couldn't reach ${new URL(url).host} (${failure})`);
+        if (attempt >= 4) {
+          onLog?.(`${new URL(url).host}: direct requests keep failing (${failure}); trying from a tab on that site`);
+          needsTab.add(origin);
+          break;
+        }
         onLog?.(`${new URL(url).host}: ${failure}, retrying (${attempt}/3)`);
         await sleep(1000 * 2 ** (attempt - 1));
       }
     }
-    return fetchInTab(url, credentials, onNeedsUser);
+    // Inside the site's own tab the request is same-origin, so it carries the
+    // tab's Cloudflare clearance cookie.
+    try {
+      return await fetchInTab(url, "include", onNeedsUser);
+    } catch (e) {
+      throw new Error(`couldn't load ${url} (${e.message})`);
+    }
   }
 
   async function getJson(url) {
