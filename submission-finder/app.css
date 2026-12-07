@@ -260,6 +260,14 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
 .panel h2 { font-size: 18px; }
 .count-note { color: var(--muted); font-size: 13px; }
+.topic-pick {
+  width: 100%; height: 38px; padding: 0 10px; margin-bottom: 4px;
+  font: 600 15px/1 var(--sans); color: var(--ink);
+  background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: var(--r);
+}
+.topic-pick:hover { border-color: var(--ink-2); }
+.sub-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 18px 0 10px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.sub-head h3 { font-size: 16px; }
 .panel-note { margin: -6px 0 12px; color: var(--muted); font-size: 13.5px; line-height: 1.4; }
 .doc-summary { margin: 0 0 12px; font-size: 14px; }
 .doc-status { margin: 10px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); }
@@ -328,6 +336,7 @@ details[open] > summary::before { transform: rotate(90deg); }
 .topic.done .topic-head .roundel { border-color: var(--done); color: var(--done-ink); }
 .topic.done .topic-head .roundel::before { clip-path: circle(75% at 50% 50%); }
 .topic-name { font-size: 19px; line-height: 1.15; }
+.topic-actions { display: flex; gap: 8px; }
 .topic-progress { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); white-space: nowrap; }
 .topic-progress b { font: 700 17px/1 var(--cond); color: var(--ink); }
 .topic.done .topic-progress { color: var(--done-text); font-weight: 600; }
@@ -429,7 +438,7 @@ dialog h2 { font-size: 24px; }
   .stop-count { min-width: 30px; text-align: right; white-space: nowrap; }
   .side { grid-template-columns: 1fr; }
   .topic-head { grid-template-columns: auto minmax(0, 1fr) auto; padding: 12px 14px; gap: 10px; }
-  .topic-head .btn { grid-column: 2 / -1; justify-self: start; }
+  .topic-head .topic-actions { grid-column: 2 / -1; justify-self: start; }
   .prow { grid-template-columns: 16px minmax(0, 1fr); padding: 8px 14px; }
   .psub { grid-column: 2; justify-content: flex-start; }
   .when { min-width: 0; text-align: left; }

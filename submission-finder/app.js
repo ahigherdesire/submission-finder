@@ -29,7 +29,8 @@ let topics = [];
 
 async function load() {
   const sync = await chrome.storage.sync.get(["usernames", "settings"]);
-  const local = await chrome.storage.local.get(["customSet", "rangeChoice", "results"]);
+  const local = await chrome.storage.local.get(["customSet", "rangeChoice", "results", "pickTopic"]);
+  state.pick = Number.isInteger(local.pickTopic) ? local.pickTopic : null;
   Object.assign(state.usernames, sync.usernames);
   Object.assign(state.settings, sync.settings);
   state.customSet = local.customSet || null;
@@ -167,10 +168,10 @@ function answerLines(problems, hits) {
 }
 
 /** Accepted non-Codebreaker problems, in problem-set order, for the Word document. */
-function docItems(hits = currentHits()) {
+function docItems(problems, hits = currentHits()) {
   const seen = new Set();
   const items = [];
-  for (const p of topics.flatMap((t) => t.problems)) {
+  for (const p of problems) {
     const h = hits[p.key];
     if (!h || h.state !== "ac" || !p.judge || p.judge === "codebreaker" || seen.has(p.key)) continue;
     seen.add(p.key);
@@ -274,6 +275,7 @@ function renderLine(rows, need, key) {
       el("span", { className: "stop-count" }, `${r.ac}/${need}`, r === next ? el("span", { className: "next-tag", textContent: "Next" }) : null));
     a.setAttribute("aria-label", `Topic ${r.num}, ${r.label}: ${r.ac} of ${need} solved${r.done ? ", complete" : r === next ? ", next to do" : ""}`);
     a.title = r.label;
+    a.addEventListener("click", () => pickTopic(r.i));
     li.append(a);
     return li;
   }));
@@ -323,6 +325,11 @@ function renderTopics() {
     const copyBtn = el("button", { className: "btn small", type: "button",
       textContent: lines.length ? `Copy ${plural(lines.length, "line")}` : "Nothing to copy", disabled: !lines.length });
     copyBtn.onclick = () => copy(lines.join("\n"), copyBtn);
+    const docN = docItems(t.problems, hits).length;
+    const docBtn = el("button", { className: "btn small", type: "button", textContent: docN ? `Word doc (${docN})` : "No Word doc",
+      disabled: !docN || doc.busy || state.running });
+    docBtn.title = "Word document for this topic's MarisaOJ, AtCoder and CSES problems";
+    docBtn.onclick = () => { pickTopic(i); makeDoc(i); };
 
     let lastSection = null;
     const items = t.problems.flatMap((p) => {
@@ -361,18 +368,14 @@ function renderTopics() {
           done ? icon("check") : null,
           el("b", { textContent: `${ac}/${need}` }),
           done ? "Complete" : "solved"),
-        copyBtn),
+        el("span", { className: "topic-actions" }, copyBtn, docBtn)),
       el("ul", { className: "plist" }, ...items));
   });
 
   $("topics").replaceChildren(...(sections.length ? sections
     : [el("p", { className: "empty", textContent: "The problem set is empty. Add problems in Settings." })]));
 
-  const all = answerLines(topics.flatMap((t) => t.problems), hits);
-  $("output").value = all.join("\n");
-  $("lineCount").textContent = all.length ? plural(all.length, "line") : "";
-  $("copyAll").disabled = !all.length;
-  renderDocPanel();
+  renderHandIn(rows, hits);
 }
 
 function renderAll() {
@@ -387,14 +390,40 @@ function renderAll() {
 
 const doc = { busy: false, status: "", cls: "" };
 
+function pickTopic(i) {
+  state.pick = i;
+  chrome.storage.local.set({ pickTopic: i });
+  renderHandIn();
+}
+
+/** The aside: one topic's Codebreaker lines and Word document. */
+function renderHandIn(rows, hits = currentHits()) {
+  if (!topics.length) return;
+  if (state.pick == null || state.pick >= topics.length) {
+    const firstWithWork = topics.findIndex((t) => t.problems.some((p) => hits[p.key]?.state === "ac"));
+    state.pick = Math.max(0, firstWithWork);
+  }
+  const sel = $("topicPick");
+  sel.replaceChildren(...topics.map((t, i) => {
+    const { num, label } = splitName(t.name, i);
+    return el("option", { value: String(i), textContent: `${num}. ${label}`, selected: i === state.pick });
+  }));
+  const t = topics[state.pick];
+  const lines = answerLines(t.problems, hits);
+  $("output").value = lines.join("\n");
+  $("lineCount").textContent = lines.length ? plural(lines.length, "line") : "";
+  $("copyAll").disabled = !lines.length;
+  renderDocPanel();
+}
+
 function renderDocPanel() {
-  const items = docItems();
+  const items = docItems(topics[state.pick ?? 0]?.problems || []);
   const byJudge = Object.keys(JUDGES).filter((j) => j !== "codebreaker")
     .map((j) => [JUDGES[j].label, items.filter((i) => i.judge === j).length]).filter(([, n]) => n);
   $("docCount").textContent = items.length ? plural(items.length, "problem") : "";
   $("docSummary").textContent = items.length
-    ? `Accepted in this time frame: ${byJudge.map(([l, n]) => `${n} on ${l}`).join(", ")}.`
-    : "No accepted MarisaOJ, AtCoder or CSES problems in this time frame yet.";
+    ? `Accepted: ${byJudge.map(([l, n]) => `${n} on ${l}`).join(", ")}.`
+    : "No accepted MarisaOJ, AtCoder or CSES problems in this topic for this time frame.";
   $("makeDoc").disabled = doc.busy || state.running || !items.length;
   $("makeDoc").textContent = doc.busy ? "Making document…" : "Make Word document";
   $("docStatus").textContent = doc.status;
@@ -417,9 +446,11 @@ function download(bytes, name) {
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
-async function makeDoc() {
-  const items = docItems();
+async function makeDoc(topicIndex = state.pick ?? 0) {
+  const topic = topics[topicIndex];
+  const items = docItems(topic?.problems || []);
   if (!items.length || doc.busy) return;
+  const { num, label } = splitName(topic.name, topicIndex);
   // Screenshots of other sites' pages need this permission (asked only once).
   const granted = await chrome.permissions.request({ origins: ["<all_urls>"] });
   if (!granted) {
@@ -427,6 +458,7 @@ async function makeDoc() {
     return;
   }
   doc.busy = true;
+  renderTopics();
   setDocStatus("A window opens and steps through your submissions. Leave it on screen until it closes.");
   try {
     const done = await collectEvidence(items, {
@@ -438,15 +470,15 @@ async function makeDoc() {
     const preset = PRESETS.find(([k]) => k === state.rangeChoice.preset)?.[1] || "";
     const judges = [...new Set(done.map((d) => JUDGES[d.judge].label))].join(", ");
     const bytes = buildDocx({
-      title: `Homework – ${preset === "Custom" ? rangeLabel(range) : preset}`,
-      subtitle: `${rangeLabel(range)} · ${plural(done.length, "problem")} from ${judges}`,
+      title: `Topic ${num}: ${label}`,
+      subtitle: `${preset === "Custom" ? "" : `${preset} · `}${rangeLabel(range)} · ${plural(done.length, "problem")} from ${judges}`,
       items: done.map((d, i) => ({
         heading: `${i + 1}. ${d.title}`,
         links: [{ label: "Problem", url: d.problemUrl }, { label: "Submission", url: d.subUrl }],
         code: d.code, image: d.image, imageNote: d.imageNote,
       })),
     });
-    const name = `Homework ${isoDate(new Date())}.docx`;
+    const name = `Topic ${num} ${label} ${isoDate(new Date())}.docx`.replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ");
     download(bytes, name);
     const gaps = done.filter((d) => !d.code || !d.image).length;
     setDocStatus(gaps
@@ -458,7 +490,7 @@ async function makeDoc() {
   } finally {
     doc.busy = false;
     showAlert("");
-    renderDocPanel();
+    renderTopics();
   }
 }
 
@@ -555,7 +587,8 @@ async function detect() {
 
 $("detect").addEventListener("click", detect);
 $("copyAll").addEventListener("click", (e) => copy($("output").value, e.currentTarget));
-$("makeDoc").addEventListener("click", makeDoc);
+$("makeDoc").addEventListener("click", () => makeDoc(state.pick ?? 0));
+$("topicPick").addEventListener("change", (e) => { setDocStatus(""); pickTopic(Number(e.target.value)); });
 
 // ------------------------------------------------------------------ settings
 

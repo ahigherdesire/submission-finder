@@ -52,23 +52,26 @@
       <section class="topics" id="topics" aria-label="Topics"></section>
 
       <aside class="side">
-        <section class="panel answer" aria-labelledby="answerTitle">
+        <section class="panel handin" aria-labelledby="handinTitle">
           <div class="panel-head">
-            <h2 id="answerTitle">Codebreaker answer</h2>
+            <h2 id="handinTitle">Hand in a topic</h2>
+          </div>
+          <select id="topicPick" class="topic-pick" aria-label="Topic to hand in"></select>
+
+          <div class="sub-head">
+            <h3>Codebreaker</h3>
             <span id="lineCount" class="count-note"></span>
           </div>
-          <p class="panel-note">For the form's Codebreaker option: one Title – URL line per solved problem.</p>
-          <textarea id="output" rows="8" readonly spellcheck="false"
-            placeholder="Nothing yet. Press Auto-detect and your solved Codebreaker problems appear here."></textarea>
-          <button id="copyAll" class="btn primary block" type="button">Copy all</button>
-        </section>
+          <p class="panel-note">Title – URL lines for the form's Codebreaker option.</p>
+          <textarea id="output" rows="6" readonly spellcheck="false"
+            placeholder="No solved Codebreaker problems in this topic for this time frame."></textarea>
+          <button id="copyAll" class="btn primary block" type="button">Copy lines</button>
 
-        <section class="panel worddoc" aria-labelledby="docTitle">
-          <div class="panel-head">
-            <h2 id="docTitle">Other judges: Word document</h2>
+          <div class="sub-head">
+            <h3>Other judges</h3>
             <span id="docCount" class="count-note"></span>
           </div>
-          <p class="panel-note">For MarisaOJ, AtCoder and CSES: one document with each problem's name, AC code and a screenshot of the AC status.</p>
+          <p class="panel-note">One Word document with each problem's name, AC code and AC screenshot, for the form's "other online judges" option.</p>
           <p id="docSummary" class="doc-summary"></p>
           <button id="makeDoc" class="btn primary block" type="button">Make Word document</button>
           <p id="docStatus" class="doc-status" role="status" hidden></p>
