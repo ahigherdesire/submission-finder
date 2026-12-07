@@ -19,7 +19,7 @@
 import {
   submissionRows, rowProblemId, rowHasUser, guessVerdict, isAcceptedVerdict,
   codebreakerScore, codebreakerAccepted, rowCells, isCpp, linkByText,
-  parseTime, parseZonedTime, inRange,
+  parseTime, parseZonedTime, inRange, textOf,
 } from "./parse.js";
 
 const cppOnly = (settings) => settings?.cppOnly !== false;
@@ -84,11 +84,16 @@ async function scanCodebreaker(problems, user, range, ctx, settings) {
 }
 
 // -------------------------------------------------------------------- AtCoder
-// Uses the public AtCoder Problems API (kenkoooo.com), which mirrors every
-// AtCoder submission. Brand-new submissions can take a few minutes to appear.
+// First reads the public AtCoder Problems API (kenkoooo.com), which mirrors
+// AtCoder submissions. It's quick, but it picks up submissions to old contests
+// late, sometimes days late. So every problem it shows no AC for is then
+// checked on AtCoder itself: /contests/<c>/submissions/me?f.Task=<task> lists
+// your own submissions to that task. That page needs you logged in to AtCoder
+// in this browser; without it the API's answer stands.
 
-async function scanAtcoder(problems, user, range, ctx, settings) {
-  const byId = new Map(problems.map((p) => [p.problemId, p]));
+const ATCODER = "https://atcoder.jp";
+
+async function scanAtcoderProblems(byId, user, range, ctx, settings) {
   const subs = [];
   let from = range.from == null ? 0 : Math.floor(range.from / 1000);
   let fetched = 0;
@@ -105,7 +110,7 @@ async function scanAtcoder(problems, user, range, ctx, settings) {
       const { ac, verdict } = judge(s.result === "AC", s.language, s.result, settings);
       subs.push({
         key: p.key, id: s.id, time, ac, verdict,
-        url: `https://atcoder.jp/contests/${s.contest_id}/submissions/${s.id}`,
+        url: `${ATCODER}/contests/${s.contest_id}/submissions/${s.id}`,
       });
     }
     const last = Math.max(...batch.map((s) => s.epoch_second));
@@ -113,9 +118,70 @@ async function scanAtcoder(problems, user, range, ctx, settings) {
     from = last + 1;
     await ctx.sleep(1100); // the API asks for >= 1s between requests
   }
-  ctx.log(`read ${fetched} submissions; ${subs.length} are on problems in the set and inside the time frame`);
-  const notes = ["Read from AtCoder Problems; submissions from the last few minutes may be missing."];
-  if (!fetched && range.from == null) notes.unshift(`No submissions found for "${user}".`);
+  ctx.log(`AtCoder Problems: read ${fetched} submissions; ${subs.length} are on problems in the set and inside the time frame`);
+  return { subs, fetched };
+}
+
+/** Your submissions to one task, read from AtCoder's own "My submissions" page. */
+export function parseAtcoderMine(html, user) {
+  let rows = submissionRows(html, String.raw`href=["']/contests/[^/"']+/submissions/(\d+)["']`);
+  // The page lists only your own submissions; if usernames show, keep the right account's.
+  if (user && rows.some((r) => rowHasUser(r, user))) rows = rows.filter((r) => rowHasUser(r, user));
+  return rows.map((r) => {
+    const status = r.html.match(/class=["'][^"']*\blabel\b[^"']*["'][^>]*>\s*([^<]+?)\s*</i)?.[1] ?? null;
+    const language = textOf(r.html.match(/f\.Language=[^"']*["'][^>]*>([\s\S]*?)<\/a>/i)?.[1] ?? "") || null;
+    const contest = r.html.match(/href=["']\/contests\/([^/"']+)\/submissions\/\d+["']/i)[1];
+    return {
+      id: r.id, contest, language, status,
+      accepted: status === "AC",
+      time: parseTime(r.text, 9),
+    };
+  });
+}
+
+async function checkOnAtcoder(problems, user, range, ctx, settings) {
+  const subs = [];
+  for (const [i, p] of problems.entries()) {
+    ctx.progress(`checking ${p.problemId} on AtCoder (${i + 1} of ${problems.length})`);
+    const page = await ctx.getPage(
+      `${ATCODER}/contests/${encodeURIComponent(p.contestId)}/submissions/me?f.Task=${encodeURIComponent(p.problemId)}`);
+    if (/\/login\b/i.test(page.url)) return { subs, loggedOut: true };
+    for (const s of parseAtcoderMine(page.text, user)) {
+      if (!inRange(s.time, range)) continue;
+      const { ac, verdict } = judge(s.accepted, s.language, s.status, settings);
+      subs.push({ key: p.key, id: s.id, time: s.time, ac, verdict, url: `${ATCODER}/contests/${s.contest}/submissions/${s.id}` });
+    }
+  }
+  return { subs, loggedOut: false };
+}
+
+async function scanAtcoder(problems, user, range, ctx, settings) {
+  const byId = new Map(problems.map((p) => [p.problemId, p]));
+  const notes = [];
+  let subs = [];
+  let fetched = 0;
+  try {
+    ({ subs, fetched } = await scanAtcoderProblems(byId, user, range, ctx, settings));
+  } catch (e) {
+    ctx.log(`AtCoder Problems didn't answer (${e.message}); checking every problem on AtCoder instead`);
+  }
+
+  const solved = new Set(subs.filter((s) => s.ac).map((s) => s.key));
+  const unsolved = problems.filter((p) => p.contestId && !solved.has(p.key));
+  if (unsolved.length) {
+    const direct = await checkOnAtcoder(unsolved, user, range, ctx, settings);
+    const known = new Set(subs.map((s) => s.id));
+    const extra = direct.subs.filter((s) => !known.has(s.id));
+    const found = new Set(extra.filter((s) => s.ac).map((s) => s.key)).size;
+    ctx.log(direct.loggedOut
+      ? "AtCoder: not logged in, so problems AtCoder Problems hasn't caught up on couldn't be checked"
+      : `AtCoder: checked ${unsolved.length} problems on the site; found ${found} more solved`);
+    subs = subs.concat(extra);
+    if (direct.loggedOut) {
+      notes.push("Log in to atcoder.jp in this browser to also catch solves AtCoder Problems hasn't picked up yet.");
+    }
+    if (!fetched && direct.loggedOut && range.from == null) notes.unshift(`No submissions found for "${user}".`);
+  }
   return { hits: collect(subs), notes };
 }
 

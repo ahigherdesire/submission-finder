@@ -17,11 +17,38 @@ async function throttle(url, gap = 350) {
   lastHit.set(host, Date.now());
 }
 
-async function waitForTabReady(tabId, timeoutMs) {
+const isErrorPage = (e) => /error page/i.test(e?.message || "");
+
+/**
+ * What the tab is showing: "ready" (the site's own page, so we can run code in
+ * it), "check" (a Cloudflare check), "error" (the browser's own error page,
+ * e.g. the load failed) or "loading".
+ */
+async function tabState(tabId) {
+  const tab = await chrome.tabs.get(tabId);
+  if (tab.status !== "complete") return "loading";
+  if (/just a moment|attention required/i.test(tab.title || "")) return "check";
+  try {
+    await chrome.scripting.executeScript({ target: { tabId }, func: () => true });
+    return "ready";
+  } catch (e) {
+    if (isErrorPage(e)) return "error";
+    throw e;
+  }
+}
+
+/** Wait until the tab is ready. Reloads an error page once along the way. */
+async function waitForTabReady(tabId, timeoutMs, reloads = { left: 1 }) {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
-    const tab = await chrome.tabs.get(tabId);
-    if (tab.status === "complete" && !/just a moment/i.test(tab.title || "")) return true;
+    const state = await tabState(tabId);
+    if (state === "ready") return true;
+    if (state === "error" && reloads.left > 0) {
+      reloads.left--;
+      await chrome.tabs.reload(tabId);
+      await sleep(1500);
+      continue;
+    }
     await sleep(500);
   }
   return false;
@@ -35,39 +62,54 @@ async function tabFor(origin, onNeedsUser) {
   }
   if (await waitForTabReady(tab.id, 15000)) return tab;
 
-  // Cloudflare wants a human: bring the tab forward and wait for them.
+  // The site wants a human (a Cloudflare check), or the page won't load on its
+  // own: bring the tab forward and wait for them. The user can reload it too.
+  const state = await tabState(tab.id);
   await chrome.tabs.update(tab.id, { active: true });
   await chrome.windows.update(tab.windowId, { focused: true });
-  onNeedsUser?.(`Please complete the check on ${origin} in the tab that just opened. I'll continue automatically.`);
-  if (await waitForTabReady(tab.id, 180000)) return tab;
-  throw new Error(`${origin} is still showing a security check`);
+  onNeedsUser?.(state === "error"
+    ? `${origin} didn't load in the tab that just opened. Reload that tab, and pass the check or log in if it asks. I'll continue automatically.`
+    : `Please complete the check on ${origin} in the tab that just opened. I'll continue automatically.`);
+  if (await waitForTabReady(tab.id, 180000, { left: 0 })) return tab;
+  throw new Error((await tabState(tab.id)) === "error"
+    ? `${origin} wouldn't load in a tab (the browser showed an error page)`
+    : `${origin} is still showing a security check`);
 }
 
 async function fetchInTab(url, credentials, onNeedsUser) {
   const origin = new URL(url).origin;
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < 3; attempt++) {
     const tab = await tabFor(origin, onNeedsUser);
-    const [{ result }] = await chrome.scripting.executeScript({
-      target: { tabId: tab.id },
-      args: [url, credentials],
-      func: async (u, creds) => {
-        const r = await fetch(u, { credentials: creds });
-        return { text: await r.text(), url: r.url, status: r.status };
-      },
-    });
+    let result;
+    try {
+      [{ result }] = await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        args: [url, credentials],
+        func: async (u, creds) => {
+          const r = await fetch(u, { credentials: creds });
+          return { text: await r.text(), url: r.url, status: r.status };
+        },
+      });
+    } catch (e) {
+      // The tab navigated to an error page between the check and the request
+      // (e.g. Cloudflare's reload after a check). Go round again.
+      if (!isErrorPage(e)) throw e;
+      await sleep(1000);
+      continue;
+    }
     if (!isChallengePage(result.text)) return result;
     // The tab's clearance expired; reload it so the check runs again.
     await chrome.tabs.reload(tab.id);
     await sleep(1500);
   }
-  throw new Error(`${origin} keeps returning a security check`);
+  throw new Error(`${origin} keeps failing to load from a tab on that site`);
 }
 
-// Only these sites get your cookies (MarisaOJ and CSES show your submissions
-// only when you are logged in; MarisaOJ also needs its Cloudflare clearance).
-// Everything else is fetched signed-out, so it sees the same public pages
-// whether or not you're logged in there.
-const COOKIE_ORIGINS = new Set(["https://marisaoj.com", "https://cses.fi"]);
+// Only these sites get your cookies (MarisaOJ, CSES and AtCoder's "My
+// submissions" show your submissions only when you are logged in; MarisaOJ
+// also needs its Cloudflare clearance). Everything else is fetched signed-out,
+// so it sees the same public pages whether or not you're logged in there.
+const COOKIE_ORIGINS = new Set(["https://marisaoj.com", "https://cses.fi", "https://atcoder.jp"]);
 
 export function makeFetcher({ onNeedsUser, onLog } = {}) {
   const needsTab = new Set(); // origins known to need the in-tab route

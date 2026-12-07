@@ -38,7 +38,7 @@ Leave the window that opens on screen until it closes by itself. If MarisaOJ sho
 | Site | How it reads your submissions | You need to |
 |---|---|---|
 | Codebreaker | Your public submission list | Type your username exactly. It's case-sensitive. |
-| AtCoder | The public [AtCoder Problems](https://kenkoooo.com/atcoder/) API | Nothing. The newest few minutes may be missing. |
+| AtCoder | The public [AtCoder Problems](https://kenkoooo.com/atcoder/) API, then AtCoder's own "My submissions" page for any problem it shows no AC for. AtCoder Problems can pick up solves on old contests days late. | Be logged in to atcoder.jp in this Chrome, so those late solves are found. |
 | MarisaOJ | Each problem's Results tab | Be logged in to marisaoj.com in this Chrome. If Cloudflare asks for a check, complete it in the tab that opens. |
 | CSES | Each task page | Be logged in to cses.fi in this Chrome. |
 
@@ -53,7 +53,7 @@ Codeforces problems in the set are shown but not supported.
 
 ## Privacy
 
-Everything runs in your browser. The extension talks only to the four judges and the AtCoder Problems API. The Word document is made on your computer. Your cookies are sent only to MarisaOJ and CSES, because those sites show your submissions only when you're logged in. Usernames and settings are kept in Chrome's extension storage.
+Everything runs in your browser. The extension talks only to the four judges and the AtCoder Problems API. The Word document is made on your computer. Your cookies are sent only to MarisaOJ, CSES and AtCoder, because those sites show your own submissions only when you're logged in. Usernames and settings are kept in Chrome's extension storage.
 
 ## Notes
 
